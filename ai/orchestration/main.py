@@ -13,6 +13,10 @@ import os
 import signal
 import sys
 
+from app.desktop.tcltk_runtime import ensure_tcltk_runtime
+
+ensure_tcltk_runtime()
+
 from ai.config import APP_NAME, AUTHOR, IS_FROZEN, PROJECT_ROOT, RUNTIME_BASE_DIR, VERSION, RynaConfig
 from ai.orchestration.core import RynaCore
 from app.desktop.robot_window import run_robot_desktop

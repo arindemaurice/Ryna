@@ -65,3 +65,20 @@ powershell -ExecutionPolicy Bypass -File scripts\build_installer.ps1
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\test.ps1
 ```
+
+
+## Standalone Tcl/Tk 8.6.15 Runtime Packaging & Startup Repair
+
+### Confirmed Root Cause
+- Legacy %LOCALAPPDATA%\RYNA installations contained 	cl86t.dll, 	k86t.dll, and _tkinter.pyd in _internal without _tcl_data\init.tcl or lib\tcl8.6\init.tcl, and scripts/build_installer.ps1 previously invoked PyInstaller CLI flags without a verified Tcl/Tk runtime hook or SPECPATH-relative .spec configuration.
+- When TCL_LIBRARY was unset, 	cl86t.dll searched its compiled-in C fallback paths (<app_dir>/lib/tcl8.6, <parent>/lib/tcl8.6, <parent>/tcl8.6.15/library) and failed before Tkinter initialized.
+
+### Files Modified & Packaging Repair
+- packaging/pyi_rth_tcltk.py: Early PyInstaller bootloader runtime hook verifying physical init.tcl and 	k.tcl across sys._MEIPASS, <exe_dir>/_internal, and <exe_dir>/lib/tcl8.6, overriding broken inherited TCL_LIBRARY/TK_LIBRARY variables, and registering bundled DLL directories.
+- pp/desktop/tcltk_runtime.py & i/orchestration/main.py: Pre-Tkinter ensure_tcltk_runtime() resolver executed before pp.desktop.robot_window imports 	kinter.
+- RYNA.spec & scripts/build_installer.ps1: Dynamic SPECPATH + sys.base_prefix discovery (zero hardcoded user paths), UPX exclusions for Tcl/Tk DLLs, and dual bundling in _internal/_tcl_data + lib/tcl8.6.
+
+### Build, Installation & Troubleshooting
+- **Build:** powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build_installer.ps1
+- **Install:** Run dist\RYNA-Setup-1.0.0.exe (installs to %LOCALAPPDATA%\RYNA while preserving data\ryna.db and user memories).
+- **Troubleshooting:** Inspect %LOCALAPPDATA%\RYNA\logs\ryna.log and confirm _internal\_tcl_data\init.tcl and lib\tcl8.6\init.tcl are present.
