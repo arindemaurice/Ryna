@@ -1,3 +1,22 @@
+<div align="center">
+
+![Status: Out of Production](https://img.shields.io/badge/STATUS-OUT_OF_PRODUCTION_(SUPERSEDED_BY_RAINA)-critical?style=for-the-badge)
+[![Go to Official RAINA Repo](https://img.shields.io/badge/OFFICIAL_REPLACEMENT-RAINA_v1.0.0-22d3ee?style=for-the-badge)](https://github.com/arindemaurice/RAINA)
+
+</div>
+
+> [!WARNING]
+> ## ⚠️ OUT OF PRODUCTION — SUPERSEDED BY [RAINA](https://github.com/arindemaurice/RAINA)
+> **RYNA (`arindemaurice/Ryna`) is officially out of production** and has been permanently succeeded by **[RAINA](https://github.com/arindemaurice/RAINA)**. This repository is preserved strictly for historical reference.
+>
+> ### 🧹 Step 1 — Deactivate & Completely Remove Legacy `RYNA` From Your PC
+> If you previously installed `RYNA`, download and double-click **[Deactivate-And-Delete-RYNA.bat](https://github.com/arindemaurice/Ryna/raw/main/Deactivate-And-Delete-RYNA.bat)** (or run `Deactivate-And-Delete-RYNA.ps1`). It stops `RYNA.exe`, removes `Startup\RYNA.vbs` & shortcuts, cleans registry entries, and deletes `%LOCALAPPDATA%\RYNA` storage cleanly.
+>
+> ### 🚀 Step 2 — Install Official [RAINA v1.0.0](https://github.com/arindemaurice/RAINA/releases/tag/v1.0.0)
+> Download the active production **RAINA** applications for **Windows 10/11 (`.exe`), macOS (`.dmg`), Linux (`.deb` / `.AppImage`), Android (`.apk`), and iOS (`.ipa` / WebApp)** at **https://github.com/arindemaurice/RAINA**.
+
+---
+
 # RYNA — Pure Voice-Controlled Walking Windows Desktop AI Robot
 
 **RYNA** lives directly on your Windows desktop — no website, no HTTP server, no dropdown menus, and no bulky chat window. Just RYNA herself walking, sitting, standing, thinking, and sleeping on your desktop, configured purely by your voice.
